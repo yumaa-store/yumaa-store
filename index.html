@@ -216,8 +216,24 @@ const db={
     const l=load().slice();if(r.id){const i=l.findIndex(x=>x.id===r.id);l[i]={...l[i],...r}}else l.unshift({...r,id:'d'+Date.now()});
     localStorage.setItem(KEY,JSON.stringify(l))},
   async del(id){if(live){const{error}=await sb.from('akun').delete().eq('id',id);if(error)throw error;return}localStorage.setItem(KEY,JSON.stringify(load().filter(x=>x.id!==id)))},
-  async up(u){if(!live)return u;const b=await(await fetch(u)).blob();const n=crypto.randomUUID()+'.jpg';
-    const{error}=await sb.storage.from('akun').upload(n,b,{contentType:'image/jpeg'});if(error)throw error;return sb.storage.from('akun').getPublicUrl(n).data.publicUrl},
+  async up(u){
+    if(!live)return u;
+    const b=await(await fetch(u)).blob();
+    // Fallback untuk browser yang belum mendukung crypto.randomUUID().
+    const makeId=()=>{
+      if(window.crypto && typeof window.crypto.randomUUID==='function') return window.crypto.randomUUID();
+      if(window.crypto && typeof window.crypto.getRandomValues==='function'){
+        const bytes=new Uint8Array(16);
+        window.crypto.getRandomValues(bytes);
+        return Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('');
+      }
+      return 'img-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);
+    };
+    const n=makeId()+'.jpg';
+    const{error}=await sb.storage.from('akun').upload(n,b,{contentType:'image/jpeg'});
+    if(error)throw error;
+    return sb.storage.from('akun').getPublicUrl(n).data.publicUrl
+  },
   async login(pin){
     if(!live)return pin==='135812'?{ok:true}:{ok:false,message:'PIN contoh salah.'};
     const{data,error}=await sb.auth.signInWithPassword({email:CONFIG.ADMIN_EMAIL.trim(),password:pin});
