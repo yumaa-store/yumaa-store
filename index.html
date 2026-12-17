@@ -23,19 +23,17 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 h1,h2,h3{font-family:var(--head);font-style:italic;font-weight:900;line-height:.95;letter-spacing:.01em}
 
 /* loader / scene */
-#boot,#scene{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:18px;background:radial-gradient(circle at 50% 40%,var(--slate),var(--ink) 70%);transition:opacity .7s,visibility .7s}
+#boot,#scene{position:fixed;inset:0;z-index:100;display:grid;align-content:center;justify-items:center;gap:18px;background:radial-gradient(circle at 50% 40%,var(--slate),var(--ink) 70%);transition:opacity .7s,visibility .7s}
 #scene{z-index:90;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
 #scene.on{opacity:1;visibility:visible}
 #boot.off{opacity:0;visibility:hidden}
-.ring{position:relative;width:150px;height:150px}
-.ring img{position:absolute;inset:10px;width:130px;height:130px;display:block;box-sizing:border-box;border:0;border-radius:50%;object-fit:cover;object-position:50% 50%;transform:scale(1.12);transform-origin:center;box-shadow:0 0 0 4px #fff;clip-path:circle(50%)}
-.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
-.ring circle{fill:none;stroke-width:5;stroke-linecap:round}
-.ring .bg{stroke:rgba(255,255,255,.12)}
-.ring .fg{stroke:var(--band);stroke-dasharray:440;stroke-dashoffset:440;animation:fill 1.9s cubic-bezier(.6,.1,.3,1) forwards}
-#scene .fg{animation:spin 1s linear infinite;stroke-dasharray:110 330;stroke-dashoffset:0}
-@keyframes fill{to{stroke-dashoffset:0}}
-@keyframes spin{to{stroke-dashoffset:-440}}
+.loader-photo{display:block;width:116px;height:116px;object-fit:cover;object-position:center;border:3px solid rgba(255,255,255,.9);border-radius:18px;box-shadow:0 10px 28px rgba(0,0,0,.28);animation:photoFloat 2s ease-in-out infinite}
+.loading-line{position:relative;width:150px;height:5px;overflow:hidden;border-radius:999px;background:rgba(255,255,255,.16);box-shadow:inset 0 1px 2px rgba(0,0,0,.18)}
+.loading-line::after{content:"";position:absolute;inset:0 auto 0 0;width:38%;border-radius:inherit;background:var(--band);animation:lineMove 1.25s ease-in-out infinite}
+#boot .loading-line::after{width:0;animation:lineFill 2.1s cubic-bezier(.6,.1,.3,1) forwards}
+@keyframes lineMove{0%{transform:translateX(-110%)}100%{transform:translateX(390%)}}
+@keyframes lineFill{to{width:100%}}
+@keyframes photoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .lt{font:italic 900 22px var(--head);letter-spacing:.08em;color:var(--mist)}
 
 /* reveal: sekali saja saat website dibuka */
@@ -150,8 +148,8 @@ footer{text-align:center;color:var(--mist);font-size:13px;padding:34px 18px calc
 </head>
 <body class="lock">
 
-<div id="boot"><div class="ring"><svg viewBox="0 0 150 150"><circle class="bg" cx="75" cy="75" r="70"/><circle class="fg" cx="75" cy="75" r="70"/></svg><img src="assets/profil.jpg" alt=""></div><div class="lt">Yumaa Store</div></div>
-<div id="scene"><div class="ring"><svg viewBox="0 0 150 150"><circle class="bg" cx="75" cy="75" r="70"/><circle class="fg" cx="75" cy="75" r="70"/></svg><img src="assets/profil.jpg" alt=""></div><div class="lt" id="sceneT">Sebentar ya…</div></div>
+<div id="boot"><img class="loader-photo" src="assets/profil.jpg" alt="Yumaa Store"><div class="lt">Yumaa Store</div><div class="loading-line" aria-label="Memuat halaman"></div></div>
+<div id="scene"><img class="loader-photo" src="assets/profil.jpg" alt="Yumaa Store"><div class="lt" id="sceneT">Sebentar ya…</div><div class="loading-line" aria-label="Sedang memproses"></div></div>
 
 <div id="app">
   <header class="banner"><img src="assets/banner.jpg" alt="Welcome to My Page – Yumaa Store"></header>
@@ -241,7 +239,7 @@ const LINKS=[
  {k:'grup',t:'Grup JB',s:'Gabung grup jual beli',u:'https://chat.whatsapp.com/I0k1TV0LzL1AWfVticQzUn?s=cl&p=a&iam=2'},
  {k:'saluran',t:'Saluran WhatsApp',s:'Info stok & promo terbaru',u:'https://whatsapp.com/channel/0029VbEdgVX6BIEaDJ4V1Z0z'},
  {k:'ig',t:'Instagram',s:'@yumaa.jb',u:'https://instagram.com/yumaa.jb'},
- {k:'fb',t:'Facebook',s:'Yumaa Kokonat',u:'https://www.facebook.com/search/top?q=Yumaa%20Kokonat'}];
+ {k:'fb',t:'Facebook',s:'Yumaa Kokonat',u:'https://www.facebook.com/share/1ASy4yDnTD/'}];
 const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${P[k]}</svg>`;
 $('#links').innerHTML=LINKS.map(l=>`<a class="lk ${l.main?'main':''}" href="${esc(l.u)}" target="_blank" rel="noopener"><span class="ic">${ic(l.k)}</span><span><b>${l.t}</b><small>${l.s}</small></span></a>`).join('');
 $('#cta').innerHTML=`<a class="lk main" href="${waLink('Halo kak, saya mau tanya stok akun game.')}" target="_blank" rel="noopener"><span class="ic">${ic('wa')}</span><span><b>Chat admin</b><small>Tanya stok atau nego harga</small></span></a>`;
