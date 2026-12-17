@@ -97,7 +97,7 @@ footer{text-align:center;color:var(--mist);font-size:13px;padding:34px 18px calc
 .close{display:inline-flex;align-items:center;gap:6px;padding:8px 14px 8px 10px;border-radius:999px;background:var(--slate);font-weight:600;font-size:14px;margin-bottom:14px}
 .gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 12px;scrollbar-width:none}
 .gal::-webkit-scrollbar{display:none}
-.gal img{flex:none;scroll-snap-align:center;height:min(52vh,320px);width:auto;max-width:88%;border-radius:12px;box-shadow:0 0 0 3px #fff,0 5px 0 3px #0c0f1e;margin:4px 3px 8px}
+.gal img{flex:0 0 auto;scroll-snap-align:center;display:block;width:auto!important;height:auto!important;max-width:88vw;max-height:min(62vh,520px);object-fit:contain;object-position:center;aspect-ratio:auto;border-radius:12px;box-shadow:0 0 0 3px #fff,0 5px 0 3px #0c0f1e;margin:4px 3px 8px}
 .dt h2{font-size:42px;margin:14px 0 8px}
 .meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
 .meta .price{font-size:28px;padding:0 12px}
@@ -466,6 +466,18 @@ footer{text-align:center;color:var(--mist);font-size:13px;padding:34px 18px calc
     object-fit: contain !important;
     object-position: center center !important;
   }
+}
+
+
+
+/* Galeri detail: pertahankan rasio asli foto akun pada semua ukuran layar */
+.gal img {
+  width: auto !important;
+  height: auto !important;
+  max-width: min(88vw, 900px);
+  max-height: min(68vh, 620px);
+  object-fit: contain !important;
+  aspect-ratio: auto !important;
 }
 
 </style>
